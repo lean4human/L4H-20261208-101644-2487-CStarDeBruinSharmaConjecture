@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a complex C*-algebra with its C*-order, and let $d\\ge 2$ be an integer. Choose ordered lists $a_1,\\ldots,a_d$ and $b_1,\\ldots,b_{d-1}$ in $A$",
+      "id": "algebra-degree-and-roots",
+      "lean_fragment": "  ∀ (A : Type u) [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n    (d : ℕ), 2 ≤ d → ∀ (a : Fin d → A) (b : Fin (d - 1) → A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP'(z)=d(z-b_1)\\cdots(z-b_{d-1})\\quad\\text{for every }z\\in A.\n$$",
+      "id": "whole-algebra-ordered-factorization",
+      "lean_fragment": "    (∀ z : A, deBruinSharmaDerivative a z =\n      d • deBruinSharmaOrderedProduct (List.ofFn fun k => z - b k)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP'(z)=\\sum_{j=1}^{d}\n (z-a_1)\\cdots\\widehat{(z-a_j)}\\cdots(z-a_d).\n$$",
+      "id": "ordered-derivative",
+      "lean_fragment": "def deBruinSharmaDerivative {A : Type*} [NonUnitalRing A] {d : ℕ}\n    (a : Fin d → A) (z : A) : A :=\n  ∑ j : Fin d, deBruinSharmaOrderedProduct ((List.ofFn fun i => z - a i).eraseIdx j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\sum_{j=1}^{d}a_j=0$.",
+      "id": "root-sum-zero",
+      "lean_fragment": "(∑ j, a j) = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{k=1}^{d-1}(b_k b_k^*)^2\n\\le \\frac{2}{d^2}\\left(\\sum_{j=1}^{d}a_j a_j^*\\right)^2\n     +\\frac{d-4}{d}\\sum_{j=1}^{d}(a_j a_j^*)^2\n$$",
+      "id": "left-fourth-moment",
+      "lean_fragment": "    ((∑ k, leftB k * leftB k) ≤\n      (2 / (d : ℂ) ^ 2) • ((∑ j, leftA j) * (∑ j, leftA j)) +\n      (((d : ℂ) - 4) / d) • (∑ j, leftA j * leftA j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{k=1}^{d-1}(b_k^* b_k)^2\n\\le \\frac{2}{d^2}\\left(\\sum_{j=1}^{d}a_j^* a_j\\right)^2\n     +\\frac{d-4}{d}\\sum_{j=1}^{d}(a_j^* a_j)^2.\n$$",
+      "id": "right-fourth-moment",
+      "lean_fragment": "    ((∑ k, rightB k * rightB k) ≤\n      (2 / (d : ℂ) ^ 2) • ((∑ j, rightA j) * (∑ j, rightA j)) +\n      (((d : ℂ) - 4) / d) • (∑ j, rightA j * rightA j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-85307935846849a592c5f23a6e3ec5b2b11fe1d8",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states the two universal operator inequalities. A cubic over 2 × 2 complex matrices gives a negative diagonal entry in the first difference and refutes the conjunction.",
+      "credit": "K. Mahesh Krishna formulated Conjecture 2.3 in arXiv:2206.06653v1 and recorded its quadratic case. M. G. de Bruin and A. Sharma posed the scalar conjecture, proved by Wai Shun Cheung and Tuen Wai Ng. The pinned TrureTuring development supplies the cubic witness and its formal refutation.",
+      "motivation": "Determine whether the centered fourth-moment inequality for scalar roots and critical points extends to ordered derivative factorizations in complex C*-algebras.",
+      "statement": "Under the assumptions below, do both inequalities hold in the C*-order for every such choice?\n\n$$\n\\sum_{k=1}^{d-1}(b_k b_k^*)^2\n\\le \\frac{2}{d^2}\\left(\\sum_{j=1}^{d}a_j a_j^*\\right)^2\n     +\\frac{d-4}{d}\\sum_{j=1}^{d}(a_j a_j^*)^2\n$$\n\n$$\n\\sum_{k=1}^{d-1}(b_k^* b_k)^2\n\\le \\frac{2}{d^2}\\left(\\sum_{j=1}^{d}a_j^* a_j\\right)^2\n     +\\frac{d-4}{d}\\sum_{j=1}^{d}(a_j^* a_j)^2.\n$$",
+      "title": "The C*-Algebraic de Bruin–Sharma Conjecture (Krishna, Conjecture 2.3)"
+    },
+    "zh": {
+      "contribution": "题面保留两条全称算子不等式。复二阶矩阵上的三次反例使首条不等式的差矩阵出现负对角元，从而否证合取。",
+      "credit": "K. Mahesh Krishna 在 arXiv:2206.06653v1 提出猜想 2.3 并指出二次情形成立。M. G. de Bruin 和 A. Sharma 提出标量猜想，Wai Shun Cheung 和 Tuen Wai Ng 给出证明。固定版本的 TrureTuring 给出矩阵见证和形式化否证。",
+      "motivation": "判定标量根与临界点在零和条件下的四阶矩不等式，能否推广到复 C* 代数中的有序导数分解。",
+      "statement": "在下列假设下，是否对所有这样的选取，下列两式都在 C* 序下成立？\n\n$$\n\\sum_{k=1}^{d-1}(b_k b_k^*)^2\n\\le \\frac{2}{d^2}\\left(\\sum_{j=1}^{d}a_j a_j^*\\right)^2\n     +\\frac{d-4}{d}\\sum_{j=1}^{d}(a_j a_j^*)^2\n$$\n\n$$\n\\sum_{k=1}^{d-1}(b_k^* b_k)^2\n\\le \\frac{2}{d^2}\\left(\\sum_{j=1}^{d}a_j^* a_j\\right)^2\n     +\\frac{d-4}{d}\\sum_{j=1}^{d}(a_j^* a_j)^2.\n$$",
+      "title": "C* 代数版 de Bruin–Sharma 猜想（Krishna，猜想 2.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-101644-2487-CStarDeBruinSharmaConjecture",
+  "review_scope": {
+    "boundary_cases": "The source writes d ∈ ℕ excluding 1 in the positive-degree convention. Degree two uses nonempty one-factor derivative products. The signed coefficient is retained for d < 4.",
+    "correspondence": {
+      "conclusion": "Both displayed four-power bounds are required, with coefficients 2/d² and (d−4)/d and the respective products xx* and x*x.",
+      "correspondence": "Lean uses zero-based finite indices and preserves the order of all surviving factors. The real-valued coefficients act via complex scalar multiplication. The two Lean conjuncts match the source in order.",
+      "definitions": "The C*-order, adjoint, ordered factors and deleted-factor derivative are expressed by the Mathlib structures, an ordered list fold and a finite sum.",
+      "hypotheses": "The degree is at least two. Both lists lie in the same complex C*-algebra. The derivative factorization holds for every algebra element and the a-list sums to zero.",
+      "reviewer": "site-review-TyILZ_3GzMZlhDfJ7iV4mJaoDnBqXPjxcbhi1z9vvmc",
+      "scope": "This is the full positive-degree conjecture, covering unital and nonunital algebras. Conjectures 2.1 and 2.4 state different inequalities.",
+      "source_statement": "Conjecture 2.3 on page 3 of arXiv:2206.06653v1, using the ordered derivative defined at the start of Section 2 on page 2."
+    },
+    "dependencies": "The original ordered definition and conjecture are from Krishna's fixed arXiv v1. The disproof was independently compiled against the frozen target and the fixed TrureTuring witness modules using the topic's pinned Lean and Mathlib versions.",
+    "domains": "Complex C*-algebras with their C*-order, natural degree d ≥ 2, and lists of lengths d and d−1.",
+    "nonvacuity": "A centered cubic with two derivative factors in M₂(ℂ) satisfies the identity for every z. The fixed Lean proof shows that the first difference is −4E₁₁/27.",
+    "preparer": "site-publication-85307935846849a592c5f23a6e3ec5b2b11fe1d8",
+    "reviewer": "site-review-TyILZ_3GzMZlhDfJ7iV4mJaoDnBqXPjxcbhi1z9vvmc",
+    "source_sha256": "d0fec336f98d9bbd2b39beaa6cf51ec815bf49ec398d0303eda487d26b7b8018",
+    "target_digest": "f686dcc841b1b4eb204ab14d1bbb0096447b1a6de4f055e079d797451b38500a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "§2, Conjecture 2.3, p. 3. The ordered derivative is defined at the start of §2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Krishna formulated the C*-algebraic extension and recorded the degree-two case. The scalar conjecture was posed by M. G. de Bruin and A. Sharma, with a proof by Wai Shun Cheung and Tuen Wai Ng. TrureTuring's pinned CStarDeBruinSharma.result formally refutes the unital specialization via a cubic on complex 2 × 2 matrices, which also refutes Krishna's general conjecture.",
+    "revision": "85307935846849a592c5f23a6e3ec5b2b11fe1d8",
+    "sha256": "d0fec336f98d9bbd2b39beaa6cf51ec815bf49ec398d0303eda487d26b7b8018"
+  },
+  "source_digest": "d0fec336f98d9bbd2b39beaa6cf51ec815bf49ec398d0303eda487d26b7b8018",
+  "sources": {
+    "README.md": {
+      "sha256": "d0fec336f98d9bbd2b39beaa6cf51ec815bf49ec398d0303eda487d26b7b8018"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\n\nopen scoped BigOperators\n\nuniverse u\n\n/-- Multiply the factors in their given order. The empty case is unused for degrees at least two. -/\ndef deBruinSharmaOrderedProduct {A : Type*} [Mul A] [Zero A] : List A → A\n  | [] => 0\n  | x :: xs => xs.foldl (· * ·) x\n\n/-- Sum the ordered products obtained by removing one factor at a time. -/\ndef deBruinSharmaDerivative {A : Type*} [NonUnitalRing A] {d : ℕ}\n    (a : Fin d → A) (z : A) : A :=\n  ∑ j : Fin d, deBruinSharmaOrderedProduct ((List.ofFn fun i => z - a i).eraseIdx j)\n\n/-- Krishna's C*-algebraic de Bruin–Sharma Conjecture, Conjecture 2.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type u) [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n    (d : ℕ), 2 ≤ d → ∀ (a : Fin d → A) (b : Fin (d - 1) → A),\n    (∀ z : A, deBruinSharmaDerivative a z =\n      d • deBruinSharmaOrderedProduct (List.ofFn fun k => z - b k)) →\n    (∑ j, a j) = 0 →\n    let leftA := fun j => a j * star (a j)\n    let leftB := fun k => b k * star (b k)\n    let rightA := fun j => star (a j) * a j\n    let rightB := fun k => star (b k) * b k\n    ((∑ k, leftB k * leftB k) ≤\n      (2 / (d : ℂ) ^ 2) • ((∑ j, leftA j) * (∑ j, leftA j)) +\n      (((d : ℂ) - 4) / d) • (∑ j, leftA j * leftA j)) ∧\n    ((∑ k, rightB k * rightB k) ≤\n      (2 / (d : ℂ) ^ 2) • ((∑ j, rightA j) * (∑ j, rightA j)) +\n      (((d : ℂ) - 4) / d) • (∑ j, rightA j * rightA j))\n",
+    "state": "preparing",
+    "target_digest": "f686dcc841b1b4eb204ab14d1bbb0096447b1a6de4f055e079d797451b38500a"
+  },
+  "target_id": "proposition"
+}
