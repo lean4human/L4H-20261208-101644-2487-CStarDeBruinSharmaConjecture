@@ -24,6 +24,30 @@
           "value": "该猜想检验中心化根与临界点的标量四阶矩上界能否推广到非交换的有序分解。两种伴随乘积给出相应的左、右算子不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The source writes d ∈ ℕ excluding 1 in the positive-degree convention. Degree two uses nonempty one-factor derivative products. The signed coefficient is retained for d < 4.",
+        "correspondence": {
+          "conclusion": "Both displayed four-power bounds are required, with coefficients 2/d² and (d−4)/d and the respective products xx* and x*x.",
+          "correspondence": "Lean uses zero-based finite indices and preserves the order of all surviving factors. The real-valued coefficients act via complex scalar multiplication. The two Lean conjuncts match the source in order.",
+          "definitions": "The C*-order, adjoint, ordered factors and deleted-factor derivative are expressed by the Mathlib structures, an ordered list fold and a finite sum.",
+          "hypotheses": "The degree is at least two. Both lists lie in the same complex C*-algebra. The derivative factorization holds for every algebra element and the a-list sums to zero.",
+          "reviewer": "site-review-TyILZ_3GzMZlhDfJ7iV4mJaoDnBqXPjxcbhi1z9vvmc",
+          "scope": "This is the full positive-degree conjecture, covering unital and nonunital algebras. Conjectures 2.1 and 2.4 state different inequalities.",
+          "source_statement": "Conjecture 2.3 on page 3 of arXiv:2206.06653v1, using the ordered derivative defined at the start of Section 2 on page 2."
+        },
+        "dependencies": "The original ordered definition and conjecture are from Krishna's fixed arXiv v1. The disproof was independently compiled against the frozen target and the fixed TrureTuring witness modules using the topic's pinned Lean and Mathlib versions.",
+        "domains": "Complex C*-algebras with their C*-order, natural degree d ≥ 2, and lists of lengths d and d−1.",
+        "evidence": {
+          "audit_sha256": "13adc33e84c11ec906dfff9c588f37281c22215bb03e7745fce0fabffdfc5d62",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc9f1dcb894becf875bf4c8109eea23c9d55be6535a8e5beb7fa3447e9bd044b"
+        },
+        "nonvacuity": "A centered cubic with two derivative factors in M₂(ℂ) satisfies the identity for every z. The fixed Lean proof shows that the first difference is −4E₁₁/27.",
+        "preparer": "site-publication-85307935846849a592c5f23a6e3ec5b2b11fe1d8",
+        "reviewer": "site-review-TyILZ_3GzMZlhDfJ7iV4mJaoDnBqXPjxcbhi1z9vvmc",
+        "source_sha256": "d0fec336f98d9bbd2b39beaa6cf51ec815bf49ec398d0303eda487d26b7b8018",
+        "target_digest": "f686dcc841b1b4eb204ab14d1bbb0096447b1a6de4f055e079d797451b38500a"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "85307935846849a592c5f23a6e3ec5b2b11fe1d8",
         "sha256": "d0fec336f98d9bbd2b39beaa6cf51ec815bf49ec398d0303eda487d26b7b8018"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f686dcc841b1b4eb204ab14d1bbb0096447b1a6de4f055e079d797451b38500a"
     }
   }
