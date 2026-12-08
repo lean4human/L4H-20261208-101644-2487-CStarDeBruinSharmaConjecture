@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 2 there are two original factors and a single derivative factor. The least admissible degree is two, as required by the positive-degree convention and the denominator d.",
+      "clause": "algebra-degree-and-roots",
+      "conclusion": "The two inequalities quantify over this entire class of algebras and all admissible root data.",
+      "definitions": "NonUnitalCStarAlgebra supplies the complex algebra, norm and adjoint. PartialOrder and StarOrderedRing express its C*-order.",
+      "dependencies": "The start of Section 2 defines the ordered polynomial. Conjecture 2.3 fixes its algebra and degree.",
+      "hypotheses": "The two root lists have the indicated lengths and lie in the same algebra. No commutativity or unit assumption is used.",
+      "nonvacuity": "The ordered root lists of the explicit cubic in M₂(ℂ) satisfy the additional factorization and zero-sum hypotheses.",
+      "quantifiers": "Every complex C*-algebra and every degree d ≥ 2 are covered. The two ordered lists are represented by functions on Fin d and Fin (d−1).",
+      "scope_and_credit": "K. Mahesh Krishna formulated the C*-algebraic extension in 2022. The degree-two case is recorded immediately after the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each omitted-factor product and the b-factor product contains d−1 factors, so d ≥ 2 keeps the empty-list branch outside the formula.",
+      "clause": "whole-algebra-ordered-factorization",
+      "conclusion": "This is the polynomial identity for the ordered derivative required as the premise of both inequalities.",
+      "definitions": "List.ofFn produces the ordered factors and eraseIdx omits exactly one. The fold begins with the first surviving factor and preserves multiplication order.",
+      "dependencies": "The display at the start of Section 2 defines the omitted-factor derivative. The fixed CStarSchoenberg.factorization supplies the witness.",
+      "hypotheses": "The equality includes the factor d on the right. Natural scaling by d is repeated addition and coincides with scalar multiplication by d.",
+      "nonvacuity": "The pinned cubic factorization is an equality for an arbitrary matrix z. The adapter transports it through an algebra equivalence.",
+      "quantifiers": "The equality holds for every z in the same algebra, for the given ordered lists a and b.",
+      "scope_and_credit": "Krishna's same-algebra factorization is retained over the whole algebra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 each omitted-factor product is its lone surviving factor.",
+      "clause": "ordered-derivative",
+      "conclusion": "The result is the sum of the d products with exactly one original factor omitted each time.",
+      "definitions": "List.ofFn enumerates the factors in increasing order and eraseIdx deletes the indicated factor. The fold preserves that order.",
+      "dependencies": "The display at the start of Section 2 and the ordered product definition in the frozen Lean target.",
+      "hypotheses": "The original list is ordered and has length d ≥ 2.",
+      "nonvacuity": "In the cubic the three ordered quadratic products give the whole-matrix identity checked in Lean.",
+      "quantifiers": "For each z in the algebra, sum one term per index of the original root list.",
+      "scope_and_credit": "This is Krishna's ordered derivative from page 2, used in Conjecture 2.3 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero root list is permitted. At degree two the two roots are additive inverses.",
+      "clause": "root-sum-zero",
+      "conclusion": "Both bounds are required under the same zero-sum hypothesis.",
+      "definitions": "The Lean sum ranges over Fin d. Its value is zero in the C*-algebra.",
+      "dependencies": "The displayed premise immediately before both inequalities in Conjecture 2.3.",
+      "hypotheses": "Centering is a separate assumption on the polynomial roots.",
+      "nonvacuity": "CStarSchoenberg.sum_a proves the zero sum for the fixed nonzero cubic list used in the refutation.",
+      "quantifiers": "All d roots in the a-list contribute to the sum.",
+      "scope_and_credit": "Centering is part of both Krishna's extension and the classical scalar conjecture stated in Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d is cast to ℂ before subtraction, so the coefficient (d−4)/d has its signed value. At d = 2, b₁ = 0 and both sides are zero.",
+      "clause": "left-fourth-moment",
+      "conclusion": "The C*-order compares the sum of the squares with 2/d² times the square of the sum plus (d−4)/d times the sum of the squares.",
+      "definitions": "Each term uses the ordered star product xx*. Multiplying each such product by itself gives its square in the algebra.",
+      "dependencies": "Conjecture 2.3 gives this displayed inequality. Mathlib supplies the C*-order and the complex scalar action.",
+      "hypotheses": "The ordered factorization holds for all z, the original roots have sum zero and d ≥ 2.",
+      "nonvacuity": "The fixed cubic gives RHS − LHS = −4E₁₁/27, whose first diagonal entry precludes positivity.",
+      "quantifiers": "For every admissible choice of A, d, a and b, sum over all critical factors on the left and all original factors on the right.",
+      "scope_and_credit": "The two star orders in the source are retained as distinct conjuncts of a single conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d is cast to ℂ before subtraction, so the coefficient (d−4)/d has its signed value. At d = 2, b₁ = 0 and both sides are zero.",
+      "clause": "right-fourth-moment",
+      "conclusion": "The C*-order compares the sum of the squares with 2/d² times the square of the sum plus (d−4)/d times the sum of the squares.",
+      "definitions": "Each term uses the ordered star product x*x. Multiplying each such product by itself gives its square in the algebra.",
+      "dependencies": "Conjecture 2.3 gives this displayed inequality. Mathlib supplies the C*-order and the complex scalar action.",
+      "hypotheses": "The ordered factorization holds for all z, the original roots have sum zero and d ≥ 2.",
+      "nonvacuity": "Reversing both root lists and taking adjoints turns the first-inequality failure into a failure of this inequality on the transformed data.",
+      "quantifiers": "For every admissible choice of A, d, a and b, sum over all critical factors on the left and all original factors on the right.",
+      "scope_and_credit": "The two star orders in the source are retained as distinct conjuncts of a single conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc9f1dcb894becf875bf4c8109eea23c9d55be6535a8e5beb7fa3447e9bd044b",
+  "repository": "lean4human/L4H-20261208-101644-2487-CStarDeBruinSharmaConjecture",
+  "reviewer_operation": "site-review-TyILZ_3GzMZlhDfJ7iV4mJaoDnBqXPjxcbhi1z9vvmc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and registered Target.lean carry every premise and both conclusions of Krishna's Conjecture 2.3. The order of deletion, full-algebra factorization, centering, finite sums, coefficients and order of adjoint multiplication were checked against the fixed source. The repackaged degree bound d ≥ 2 preserves the paper's positive-degree convention.",
+  "source_digest": "d0fec336f98d9bbd2b39beaa6cf51ec815bf49ec398d0303eda487d26b7b8018",
+  "target_id": "proposition"
+}
